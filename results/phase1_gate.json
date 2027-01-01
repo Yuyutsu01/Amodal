@@ -1,0 +1,402 @@
+{
+ "passed": true,
+ "episodes": 500,
+ "rows": [
+  {
+   "check": "A: closed-lid pixels that differ between cells",
+   "value": {
+    "1": 0,
+    "4": 0,
+    "8": 0,
+    "16": 0,
+    "30": 0
+   },
+   "rule": "all 0",
+   "passed": true
+  },
+  {
+   "check": "A: cell balance, z score",
+   "value": -0.27,
+   "rule": "|z| < 3.3",
+   "passed": true
+  },
+  {
+   "check": "A: bitwise replay",
+   "value": true,
+   "rule": "true",
+   "passed": true
+  },
+  {
+   "check": "A: oracle success, k=1",
+   "value": 1.0,
+   "rule": ">= 0.95",
+   "passed": true
+  },
+  {
+   "check": "A: blind success, k=1",
+   "value": 0.496,
+   "rule": "0.5 +/- 0.074 (3.3 SE)",
+   "passed": true
+  },
+  {
+   "check": "A: oracle success, k=4",
+   "value": 1.0,
+   "rule": ">= 0.95",
+   "passed": true
+  },
+  {
+   "check": "A: blind success, k=4",
+   "value": 0.524,
+   "rule": "0.5 +/- 0.074 (3.3 SE)",
+   "passed": true
+  },
+  {
+   "check": "A: oracle success, k=8",
+   "value": 1.0,
+   "rule": ">= 0.95",
+   "passed": true
+  },
+  {
+   "check": "A: blind success, k=8",
+   "value": 0.494,
+   "rule": "0.5 +/- 0.074 (3.3 SE)",
+   "passed": true
+  },
+  {
+   "check": "A: oracle success, k=16",
+   "value": 1.0,
+   "rule": ">= 0.95",
+   "passed": true
+  },
+  {
+   "check": "A: blind success, k=16",
+   "value": 0.498,
+   "rule": "0.5 +/- 0.074 (3.3 SE)",
+   "passed": true
+  },
+  {
+   "check": "A: oracle success, k=30",
+   "value": 1.0,
+   "rule": ">= 0.95",
+   "passed": true
+  },
+  {
+   "check": "A: blind success, k=30",
+   "value": 0.486,
+   "rule": "0.5 +/- 0.074 (3.3 SE)",
+   "passed": true
+  },
+  {
+   "check": "B: hidden-frame pixels that differ, k=8",
+   "value": 0,
+   "rule": "0",
+   "passed": true
+  },
+  {
+   "check": "B: bitwise replay, k=8",
+   "value": true,
+   "rule": "true",
+   "passed": true
+  },
+  {
+   "check": "B: start and gap uniform, worst KS, k=8",
+   "value": 0.72,
+   "rule": "< 1.95",
+   "passed": true
+  },
+  {
+   "check": "B: peek vs moved, worst |r|, k=8",
+   "value": 0.007,
+   "rule": "< 0.037 (3.3 SE)",
+   "passed": true
+  },
+  {
+   "check": "B: object vs agent travel correlation, k=8",
+   "value": 0.8,
+   "rule": "report",
+   "passed": null
+  },
+  {
+   "check": "B: object gain of simulated strategies, k=8",
+   "value": {
+    "tracks object": 1.0,
+    "snapshot": -0.0,
+    "tracks body": -0.0,
+    "constant guess": -0.0
+   },
+   "rule": "1 / 0 / 0 / 0, within 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: best policy with actions but no vision, k=8",
+   "value": {
+    "all": 0.731,
+    "moved": 0.967,
+    "not_moved": 0.506
+   },
+   "rule": "report",
+   "passed": null
+  },
+  {
+   "check": "B: hidden-frame pixels that differ, k=12",
+   "value": 0,
+   "rule": "0",
+   "passed": true
+  },
+  {
+   "check": "B: bitwise replay, k=12",
+   "value": true,
+   "rule": "true",
+   "passed": true
+  },
+  {
+   "check": "B: start and gap uniform, worst KS, k=12",
+   "value": 1.04,
+   "rule": "< 1.95",
+   "passed": true
+  },
+  {
+   "check": "B: peek vs moved, worst |r|, k=12",
+   "value": 0.005,
+   "rule": "< 0.037 (3.3 SE)",
+   "passed": true
+  },
+  {
+   "check": "B: object vs agent travel correlation, k=12",
+   "value": 0.85,
+   "rule": "report",
+   "passed": null
+  },
+  {
+   "check": "B: object gain of simulated strategies, k=12",
+   "value": {
+    "tracks object": 1.0,
+    "snapshot": 0.0,
+    "tracks body": 0.0,
+    "constant guess": 0.0
+   },
+   "rule": "1 / 0 / 0 / 0, within 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: best policy with actions but no vision, k=12",
+   "value": {
+    "all": 0.735,
+    "moved": 0.968,
+    "not_moved": 0.506
+   },
+   "rule": "report",
+   "passed": null
+  },
+  {
+   "check": "B: hidden-frame pixels that differ, k=16",
+   "value": 0,
+   "rule": "0",
+   "passed": true
+  },
+  {
+   "check": "B: bitwise replay, k=16",
+   "value": true,
+   "rule": "true",
+   "passed": true
+  },
+  {
+   "check": "B: start and gap uniform, worst KS, k=16",
+   "value": 0.58,
+   "rule": "< 1.95",
+   "passed": true
+  },
+  {
+   "check": "B: peek vs moved, worst |r|, k=16",
+   "value": 0.004,
+   "rule": "< 0.037 (3.3 SE)",
+   "passed": true
+  },
+  {
+   "check": "B: object vs agent travel correlation, k=16",
+   "value": 0.84,
+   "rule": "report",
+   "passed": null
+  },
+  {
+   "check": "B: object gain of simulated strategies, k=16",
+   "value": {
+    "tracks object": 1.01,
+    "snapshot": 0.01,
+    "tracks body": 0.01,
+    "constant guess": 0.01
+   },
+   "rule": "1 / 0 / 0 / 0, within 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: best policy with actions but no vision, k=16",
+   "value": {
+    "all": 0.749,
+    "moved": 0.977,
+    "not_moved": 0.527
+   },
+   "rule": "report",
+   "passed": null
+  },
+  {
+   "check": "B: hidden-frame pixels that differ, k=30",
+   "value": 0,
+   "rule": "0",
+   "passed": true
+  },
+  {
+   "check": "B: bitwise replay, k=30",
+   "value": true,
+   "rule": "true",
+   "passed": true
+  },
+  {
+   "check": "B: start and gap uniform, worst KS, k=30",
+   "value": 1.02,
+   "rule": "< 1.95",
+   "passed": true
+  },
+  {
+   "check": "B: peek vs moved, worst |r|, k=30",
+   "value": 0.008,
+   "rule": "< 0.037 (3.3 SE)",
+   "passed": true
+  },
+  {
+   "check": "B: object vs agent travel correlation, k=30",
+   "value": 0.83,
+   "rule": "report",
+   "passed": null
+  },
+  {
+   "check": "B: object gain of simulated strategies, k=30",
+   "value": {
+    "tracks object": 1.0,
+    "snapshot": 0.0,
+    "tracks body": 0.0,
+    "constant guess": 0.0
+   },
+   "rule": "1 / 0 / 0 / 0, within 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: best policy with actions but no vision, k=30",
+   "value": {
+    "all": 0.752,
+    "moved": 0.972,
+    "not_moved": 0.535
+   },
+   "rule": "report",
+   "passed": null
+  },
+  {
+   "check": "B: oracle success, k=8",
+   "value": {
+    "moved": 1.0,
+    "not_moved": 1.0
+   },
+   "rule": "both >= 0.90",
+   "passed": true
+  },
+  {
+   "check": "B: snapshot success, k=8",
+   "value": {
+    "moved": 0.0,
+    "not_moved": 1.0
+   },
+   "rule": "moved <= 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: body success, k=8",
+   "value": {
+    "moved": 1.0,
+    "not_moved": 0.0
+   },
+   "rule": "not_moved <= 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: oracle success, k=12",
+   "value": {
+    "moved": 1.0,
+    "not_moved": 1.0
+   },
+   "rule": "both >= 0.90",
+   "passed": true
+  },
+  {
+   "check": "B: snapshot success, k=12",
+   "value": {
+    "moved": 0.0,
+    "not_moved": 1.0
+   },
+   "rule": "moved <= 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: body success, k=12",
+   "value": {
+    "moved": 1.0,
+    "not_moved": 0.0
+   },
+   "rule": "not_moved <= 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: oracle success, k=16",
+   "value": {
+    "moved": 1.0,
+    "not_moved": 1.0
+   },
+   "rule": "both >= 0.90",
+   "passed": true
+  },
+  {
+   "check": "B: snapshot success, k=16",
+   "value": {
+    "moved": 0.0,
+    "not_moved": 1.0
+   },
+   "rule": "moved <= 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: body success, k=16",
+   "value": {
+    "moved": 1.0,
+    "not_moved": 0.0
+   },
+   "rule": "not_moved <= 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: oracle success, k=30",
+   "value": {
+    "moved": 1.0,
+    "not_moved": 1.0
+   },
+   "rule": "both >= 0.90",
+   "passed": true
+  },
+  {
+   "check": "B: snapshot success, k=30",
+   "value": {
+    "moved": 0.0,
+    "not_moved": 1.0
+   },
+   "rule": "moved <= 0.05",
+   "passed": true
+  },
+  {
+   "check": "B: body success, k=30",
+   "value": {
+    "moved": 1.0,
+    "not_moved": 0.0
+   },
+   "rule": "not_moved <= 0.05",
+   "passed": true
+  }
+ ]
+}

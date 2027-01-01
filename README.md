@@ -23,7 +23,7 @@ Most work on object permanence in video world models tests the first, with a pas
 | 2. Pilot: two models, two seeds | Done, all checks passed |
 | 3. Main runs: six variants, five seeds | Variants built and tested; **main runs not started** |
 
-The hypotheses and decision rules are in [PREREGISTRATION.md](PREREGISTRATION.md). It was informed by the pilot, says so at the top, and is **not yet signed**. The full design is in the [implementation plan](<Permanence under action — implementation plan (revised).md>).
+The hypotheses and decision rules are in [PREREGISTRATION.md](PREREGISTRATION.md). It was informed by the pilot, says so at the top, and was **signed before any main run**. The full design is in the [implementation plan](<Permanence under action — implementation plan (revised).md>).
 
 ## Pilot results
 

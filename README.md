@@ -23,7 +23,7 @@ Most work on object permanence in video world models tests the first, with a pas
 | 2. Pilot: two models, two seeds | Done, all checks passed |
 | 3. Main runs: six variants, five seeds | Variants built and tested; **main runs not started** |
 
-The hypotheses and decision rules are in [PREREGISTRATION.md](PREREGISTRATION.md). It is a **draft and not yet signed**. The full design is in the [implementation plan](<Permanence under action — implementation plan (revised).md>).
+The hypotheses and decision rules are in [PREREGISTRATION.md](PREREGISTRATION.md). It was informed by the pilot, says so at the top, and is **not yet signed**. The full design is in the [implementation plan](<Permanence under action — implementation plan (revised).md>).
 
 ## Pilot results
 
@@ -39,7 +39,7 @@ These come from two pilot seeds. They check that the method works and **are not 
 
 - The JEPA remembers every time and updates nearly as well as a model trained on the true positions.
 - This points **against** our first hypothesis, that remembering would clearly exceed updating. We kept the hypothesis as written and disclosed the pilot result next to it.
-- No trained model has been used for planning yet.
+- **Planning is much weaker.** When the agent must return to an object it pushed out of sight, the JEPA succeeds in 27 to 67% of episodes and the tracker in 79 to 99%. About half of the failures come from an imprecise belief, and half from imagining the return trip.
 
 ## The two tasks
 
@@ -100,6 +100,12 @@ python show_episodes.py
 python pilot_gate.py --seeds 1000 1001
 ```
 
+**Plan with the trained models** (about 15 minutes):
+
+```
+python planning_eval.py ac-1000 ac-1001 --out results/pilot_planning.json
+```
+
 **Train a model.** One run took 15 to 30 minutes on a 6 GB RTX 4050 laptop GPU. Don't run two at once on 6 GB.
 
 ```
@@ -115,13 +121,18 @@ Each run writes a checkpoint (`.pt`) and its scores (`.json`). Two models with t
 | `permanence/drawer.py`, `corridor.py` | Tasks A and B |
 | `permanence/render.py`, `torch_render.py` | 64 × 64 renderer, and a GPU copy that matches it bit for bit |
 | `permanence/planner.py`, `policies.py` | Planner (cross-entropy method) and the reference beliefs it is tested with |
+| `permanence/model_planner.py` | Planning with a trained model's belief |
 | `permanence/leakchecks.py` | Checks that hidden state never leaks into the frames |
 | `permanence/data.py`, `models.py` | Training episodes; the trunk and its six variants |
 | `permanence/probes.py`, `metrics.py` | Decoding beliefs and scoring them |
 | `train.py` | Trains one variant |
+| `planning_eval.py` | Planning success and the H3 test |
+| `analysis.py` | Applies the preregistered decision rules |
+| `freeze.py`, `frozen.json` | Hashes of the frozen code and evaluation episodes, and a check against them |
+| `run_main.py` | Runs the main experiment. It won't start until the preregistration is signed |
 | `phase1_gate.py`, `pilot_gate.py` | Pass or fail checks that end phases 1 and 2 |
 | `results/`, `runs/` | Gate outputs; pilot models, logs and scores |
-| `tests/` | 119 tests |
+| `tests/` | 148 tests |
 
 ## Design choices worth knowing
 

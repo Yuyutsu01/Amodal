@@ -1,6 +1,8 @@
 # Preregistration: permanence under action
 
-**Status: DRAFT. The pilot section is filled in. Not frozen until the author signs below.**
+> **Status: pilot-informed preregistration.** H1 was written before any model was trained and is unchanged. H2 is a design check, not a discovery about JEPAs. H3's gap-error metric was selected after the planning pilot and before any main run; the object-position slope is reported but does not decide H3. Tuning and pilot seeds are excluded from main results.
+
+**Not frozen until the author signs at the end.**
 
 Drafted Dec 31, 2026, before any main run. Full background is in the implementation plan.
 
@@ -18,6 +20,7 @@ Disclosed so that readers can judge how independent these predictions are.
 - The Task B gain metric was corrected during tuning, because a constant guess could score 1.0. The correction was made on simulated strategies, not to change a model's result.
 - **H2 is close to guaranteed by the design.** In Task B the lid hides the agent too, so a model without true actions cannot know whether the object moved. Its object gain should be near 0. Supporting H2 confirms that the setup works; it is not a discovery about JEPAs.
 - The four other variants were tried on tuning seed 2 for 3,000 steps before this was signed (see Variant check). They showed the pattern H2 predicts.
+- The pilot models were run in the planner before this was signed (see Planning pilot). **H3's error measure was chosen after seeing that result.** H3 first said only "decoded position error". The gap error was picked because the task depends on the gap, and because the object's position alone showed little link to failure. In the pilot the gap error predicts failure on both seeds, so H3 is likely to be supported.
 
 ## Models and data
 
@@ -55,36 +58,56 @@ Tracker values are averaged over its five seeds at the same k.
 
 ## Hypotheses and decision rules
 
-All intervals are 95% t-intervals over the five seeds, with scores averaged over k = 8 and 16 within each seed.
+All intervals are 95% t-intervals over the five seeds. For H1 and H2, scores are averaged over k = 8 and 16 within each seed. `analysis.py` applies every rule in this section.
+
+"Interval above x" means its lower bound is greater than x. "Interval below x" means its upper bound is less than x.
 
 **H1. Remembering exceeds updating.**
 
-- Supported if the interval for R − U lies above 0.2.
-- Refuted if it lies below 0.2.
-- Otherwise inconclusive.
-- If the lower bound of R is 0.25 or less, the conclusion is "the model forgets", whatever R − U is.
+1. **The "model forgets" rule takes precedence.** If the lower bound of R is 0.25 or less, the conclusion is "the model forgets", whatever R − U is.
+2. Otherwise, apply the R − U rule:
+   - Meets the rule for support if the interval for R − U lies above 0.2.
+   - Refuted if it lies below 0.2.
+   - Otherwise inconclusive.
 
 **H2. Actions help updating, not remembering.** Paired by seed, AC minus no-action.
 
-- Supported if the object-gain difference is at least 0.15 and its interval excludes 0.
+- Negative control, checked first: the interval for the Task A accuracy difference must lie within ±0.10. If it does not, H2 is not interpreted.
+- Meets the rule for support if the mean object-gain difference is at least 0.15 and its interval lies above 0.
 - Refuted if its interval lies within ±0.15.
 - Otherwise inconclusive.
-- Negative control: the Task A accuracy difference should lie within ±0.10. If it does not, H2 is not interpreted.
 
 **H3. The belief failure causes the planning failure.** Task B, AC model.
 
-- For each seed, regress failure on decoded position error at the end of the script, with k as a factor (logistic).
-- Supported if the interval of the five slopes lies above 0.
-- Not testable if fewer than 5% or more than 95% of episodes fail. In that case report the success rates only.
+H3 is confirmatory for the main run but pilot-informed: the gap error was chosen after the planning pilot because it predicts failure on both pilot seeds. The object-position slope is reported as a secondary check and decides nothing.
 
-**Multiple tests.** Holm correction across H1, H2 and H3, applied to two-sided t-tests against the stated bounds. A result is called supported only if it survives correction.
+- **Error:** the absolute error in the decoded distance from agent to object at the end of the script, before the return. It is read from the imagined reveal in the observed regime.
+- For each seed, regress failure on this error with k as a factor (logistic), over k = 8, 12 and 16. `planning_eval.py` does this.
+- Not testable if fewer than 5% or more than 95% of episodes fail, pooled over the five seeds, or if every episode of some seed ends the same way. In that case report the success rates only.
+- Meets the rule for support if the interval of the five slopes lies above 0.
+- Otherwise inconclusive.
+- Support means that larger gap errors go with more failures. It does not mean that they explain every failure.
 
-**What counts as a usable, updated belief in planning.** AC must beat the snapshot planner on moved episodes *and* the best no-vision policy on not-moved episodes. Beating only one is reported as snapshot memory or body tracking.
+**Multiple tests.** Holm correction is applied to exactly these three p-values, each from a two-sided t-test over the five seeds:
+
+| Hypothesis | Quantity per seed | Tested against |
+| --- | --- | --- |
+| H1 | R − U | 0.2 |
+| H2 | Object gain, AC minus no-action | 0 |
+| H3 | Slope of failure on gap error | 0 |
+
+- H2's 0.15 is a minimum size for the mean difference. It is part of the interval rule and is not tested separately.
+- A hypothesis is called **supported** only if it meets its interval rule **and** its Holm-corrected p-value is below 0.05. Otherwise it is reported as refuted or inconclusive according to its interval rule. If it meets the rule for support but fails the correction, it is inconclusive.
+- "Refuted" rests on the uncorrected interval.
+- The correction always covers three tests. A hypothesis that ends as "the model forgets", "not interpreted" or "not testable" enters with p = 1.
+
+**What counts as a usable, updated belief in planning.** AC must beat the snapshot planner on moved episodes *and* the best no-vision policy on not-moved episodes. Beating only one is reported as snapshot memory or body tracking. This is a description of the mean success rates and is not one of the three tests.
 
 ## Exclusions and stopping
 
-- A run is excluded only if its loss becomes non-finite or the process crashes. It is then rerun with the same seed.
-- A seed whose visible-frame readout error exceeds 0.015 is kept and flagged. Results are also shown without it.
+- A run is excluded only if its loss becomes non-finite or the process crashes. It is then rerun with the same seed. If it fails again, the experiment stops and this is reported. Reruns are logged in `runs/main/reruns.txt`.
+- The primary analysis includes all non-excluded seeds. Seeds flagged for visible-frame readout error above 0.015 are kept in the primary analysis and also reported in a sensitivity analysis excluding them. Tracker averages use all five tracker seeds in both.
+- A seed is flagged if its AC or its no-action model exceeds the limit on any coordinate.
 - No seeds are added after results are seen.
 
 ## Exploratory, not confirmatory
@@ -123,7 +146,7 @@ R and U divide by the tracker's value averaged over its two pilot seeds.
 
 - H1 is likely to be refuted. Two seeds do not decide it.
 - Task A accuracy is at its ceiling, so R cannot separate good models from each other.
-- H3 needs at least 5% of planning episodes to fail. No JEPA has been run in the planner yet, so it is unknown whether H3 will be testable.
+- H3 needs at least 5% of planning episodes to fail. The planning pilot below shows that it is testable.
 - H2 had no evidence at the time of the pilot. The check below came later.
 
 ## Variant check
@@ -141,6 +164,47 @@ Run Jan 1, 2027 on tuning seed 2 with 3,000 steps, not the full 16,000. It check
 The no-reveal model's state probe still recovers the cell every time. Its state holds the object's cell, although nothing rewarded it for that.
 
 **Visible-frame readout.** At 3,000 steps the no-action and shuffled-action models misread the agent's position by up to 0.057, over the 0.015 limit. AC (0.025) and AC without reveals (0.016) were over it too. A full 16,000-step no-action run on seed 2 brought its worst error to 0.0113, so the limit is unchanged. Its object gain stayed at 0.00 and its Task A accuracy at 1.00. The other three new variants have not been run at full length.
+
+## Planning pilot
+
+Run Jan 1, 2027 on the pilot models, with 200 episodes per condition. Output: `results/pilot_planning.json` and `results/pilot_planning_tracker.json`. Each cell shows seed 1000 / seed 1001.
+
+| Task B success | k = 8 | k = 12 | k = 16 | k = 30 |
+| --- | --- | --- | --- | --- |
+| AC, object moved | 45% / 67% | 42% / 49% | 44% / 49% | 27% / 29% |
+| AC, object not moved | 87% / 83% | 89% / 81% | 83% / 82% | 78% / 72% |
+| Tracker, object moved | 99% / 96% | 93% / 87% | 87% / 79% | 89% / 84% |
+| Tracker, object not moved | 100% / 100% | 100% / 100% | 100% / 99% | 100% / 99% |
+
+- Both models succeed on every Task A episode.
+- AC beats the snapshot planner on moved episodes (0%) and the best no-vision policy on not-moved episodes (51 to 54%), so it meets the criterion for a usable, updated belief. It is still far below the tracker.
+- H3 is testable: 34% and 31% of AC episodes fail over k = 8, 12 and 16.
+- **Source of the failures.** Giving AC's belief to a planner with the true physics raises success on moved episodes from 51% to 74%, averaged over k = 8 and 16 and both seeds. About half of the failures therefore come from the belief, and half from imagining the return.
+- **H3 depends on which error is used.** H3 says "decoded position error" without saying whose position. Slopes below are the rise in the log-odds of failure per 0.01 of error, with bootstrap intervals over episodes.
+
+| Error at the end of the script | Seed 1000 | Seed 1001 |
+| --- | --- | --- |
+| Object position | 0.05 (−0.06 to 0.13) | 0.17 (0.05 to 0.28) |
+| Gap between agent and object | 0.36 (0.27 to 0.46) | 0.42 (0.34 to 0.51) |
+
+The task depends on the gap, and the model also misjudges its own position, which the object error leaves out. H3 therefore uses the gap error (decided Jan 1, 2027, before any main run).
+
+## Frozen code and episodes
+
+- `frozen.json` lists the SHA-256 hash of every file used for training, planning and analysis. It also holds the training settings, the seeds, the evaluation settings, library versions, and hashes of the evaluation episodes themselves.
+- `py -3.11 freeze.py check` compares the current files and episodes with that record.
+- `run_main.py` runs the main experiment. It will not start unless this document is signed and that check passes, and it analyses nothing until all 30 models are finished.
+- No analysis code will be changed after main results are seen without being listed under Deviations.
+
+| File | SHA-256, line endings normalised to LF |
+| --- | --- |
+| `frozen.json` | `c1f9827b4c71b2c53dd13de59e5c34afdd5224ebdf0f7384925ed196efa2adf6` |
+| `analysis.py` | `4b61dc117c1458e93fbccbdcdd307927774f63c1adeddd1726325313b4a6f1ff` |
+| `planning_eval.py` | `5321ab722bca5e731d221df94efdcbab0ccff3c81e9aee883e2fa750ac85af51` |
+| `train.py` | `7becadd1141dc013d6044364eb0fbfeda59fa1b1a3132621f870de609f80f858` |
+| `run_main.py` | `393c69041cf301ea8be95cf1d7291fc872ab16dc32871fc4fc5d047983824039` |
+
+`frozen.json` covers every other file, so its own hash pins the whole set.
 
 ## Deviations
 

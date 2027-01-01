@@ -1,0 +1,88 @@
+{
+ "code": {
+  "analysis.py": "4b61dc117c1458e93fbccbdcdd307927774f63c1adeddd1726325313b4a6f1ff",
+  "planning_eval.py": "5321ab722bca5e731d221df94efdcbab0ccff3c81e9aee883e2fa750ac85af51",
+  "pilot_gate.py": "8752aa22e576514238983a837a19d736f61c6113aee4a3cf512a41178c1888bc",
+  "train.py": "7becadd1141dc013d6044364eb0fbfeda59fa1b1a3132621f870de609f80f858",
+  "run_main.py": "393c69041cf301ea8be95cf1d7291fc872ab16dc32871fc4fc5d047983824039",
+  "freeze.py": "dd719b6233a02d7899e42473a3394a6042c578b968680df6207d8605bc9bea9d",
+  "permanence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "permanence/corridor.py": "6e06f35c096402d94aa761cbf5af47cdf5767d3767ac83eb1df57209e1306358",
+  "permanence/data.py": "91e01854e573497cf0a98c9a8b5008d8229b5b265dbaed834b1f36cd350776bc",
+  "permanence/drawer.py": "b6e2ae5463ffc3bc9421659cb065801ede1e219d5430f114ec6041de51f431cc",
+  "permanence/leakchecks.py": "cc96bbd349c5e924cfb8559f46e160faad29ea1df7e73212e75d3de4c249bf08",
+  "permanence/metrics.py": "4b8b998864a252bd2cc11abd86adc9c454d829210aaa0242af973041bedea62d",
+  "permanence/model_planner.py": "340bfbdc40b34eb2c0bd61f06a0ff91bfd352b0d49779de766f51b8c3ccec2a9",
+  "permanence/models.py": "137e63db580997152e44dd45ceec60e9c126e4804cf77c861fa15c5a79b57249",
+  "permanence/planner.py": "13eeb5203143671a599205c87d271fa7e33981b46991e9c13555c68633a69157",
+  "permanence/policies.py": "7f0c0b68798f3269a59b8d6bae5f238430c85b380b8593c9ccf3e44bb37453f2",
+  "permanence/probes.py": "d55e4f234606ba0149de89a56b4ef9a67d21e2bf5ed01ebb307e0b85349168d1",
+  "permanence/render.py": "b19c86aed1ec42714883c12252f3b919bbf5b5611caab2a65c0ac56266133a8a",
+  "permanence/torch_render.py": "e4601967afcbcc3d47be26fd39d69c235db36b593d6e5627aa99d25a6b921b92"
+ },
+ "training": {
+  "steps": 16000,
+  "batch": 128,
+  "lr": 0.0005,
+  "reg": 10.0,
+  "reveal_weight": 5.0
+ },
+ "main_seeds": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004
+ ],
+ "probe": {
+  "seed": 10000,
+  "episodes": 1000
+ },
+ "planning": {
+  "seed": 20000,
+  "episodes": 200
+ },
+ "drawer_ks": [
+  1,
+  4,
+  8,
+  16,
+  30
+ ],
+ "corridor_ks": [
+  8,
+  12,
+  16,
+  30
+ ],
+ "episodes": {
+  "probe A k=1": "272b58c4bb496f3cdc4807b3582fba9903263612834db79438803cd7867aec45",
+  "probe A k=4": "e404c1cb2764b46f31a37ed5aa3354ae935f4cacc391a22a2b8cf4d9e92bd5e6",
+  "probe A k=8": "b3af5cb0d0ee464db5b75d9ed03a353046e49dd1debb26c8d05b3ac1d28989d0",
+  "probe A k=16": "84732412fe7823f8455bc6356e8c3ec79288ffcd446f99034bea465fa5163b87",
+  "probe A k=30": "926ab8bbbb7dbdea341d72abe1b01becdd3279f022221b90daff2527fb3d540d",
+  "probe B k=8": "c3fab7f329707150d1fe989ea2d0cebf84161b7c8d1cefebf83b43bfeab3c25f",
+  "probe B k=12": "100f39edd6c5bb83d2a6f6609dd8ce0e39406e5c84d43d6fa66a1511ccd8cfb5",
+  "probe B k=16": "f231ff41e8997c5a407dfabe1f9e5d96d6ade9c7a93fc54bda61e1ecb2d9f73c",
+  "probe B k=30": "4b43baa684b3ea02f39da0b8c6217b7d87fed0358142032b9391476afb42b51c",
+  "planning A k=1": "5d8ff21908525a2bc4bac33bc4ab24336eb701c08696c11b70218206771789ac",
+  "planning A k=4": "56aa1f9ea2717eca085df5a6f4c2f56f90a07908e49d50363e493b5297915bf1",
+  "planning A k=8": "217cfc8cca1a8f0bce00cdb1515baabf3e2f877389a784dc8a728786ed3a5ac9",
+  "planning A k=16": "9bb76342ece993c68c043b9965d9593c72a0631a8fd4165b7f876e16de08facd",
+  "planning A k=30": "0bef00067919f6c14ef34faf4cee34cb8ac8d74c39e5110e8d2e2dcfe915a570",
+  "planning B k=8": "c72bb8e2d5b6530c84a0aa08531b84166dad2ad3b2270db5d139f9c838aac7c1",
+  "planning B k=12": "bd21a5a5b2d6004541e399e374b10a29df8fa5e639272b983810dde8b4d0ef3b",
+  "planning B k=16": "f2e67d6a5c911e3862dc90c2fc3a026229f89f6bfd3b2ec55cc093b41bb4b65d",
+  "planning B k=30": "fc543c75db64c3cfa98e319960402d8271c7aa4914e436c18004ac0e658e7a12",
+  "training seed 2000, first batch": "a8ee599a3893e03939fcfe0b72621f80faac7eeb3eabac368edbac6f098e4e36",
+  "training seed 2001, first batch": "38041c811d02e9f55d2ca4a908eb5086c61233399d07c998e80508c465a8e3fc",
+  "training seed 2002, first batch": "3fec4ba48633acbd67fd686b03e362387f21b4c61c7688a5ccbefe8ece2121f8",
+  "training seed 2003, first batch": "29df89ea87a7e379c1d599ce2c2de8a58267d82540927f3c915fc4eb7723efcf",
+  "training seed 2004, first batch": "4f0fd1a7fbe5ab8af12a7dc43c0f0b28b8d1fbf6f3b64ede292b3aa668e7d1ca"
+ },
+ "versions": {
+  "python": "3.11.8",
+  "numpy": "2.4.6",
+  "torch": "2.5.1+cu121"
+ }
+}

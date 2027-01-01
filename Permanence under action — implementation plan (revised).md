@@ -18,7 +18,7 @@ This is a hypothesis. Each outcome gives a paper:
 | Yes | Yes | First positive evidence of permanence under action in this model family |
 | No | No | Forgetting comes first; the paper is a retention characterisation |
 
-**Pilot result, Dec 31, 2026 (two seeds):** the second row looks most likely. The model remembered every time and scored 0.93 and 0.95 on updating, where the tracker is 1. Planning with a trained model is untested. Details are in `PREREGISTRATION.md`.
+**Pilot result, Dec 31, 2026 (two seeds):** the second row looks most likely. The model remembered every time and scored 0.93 and 0.95 on updating, where the tracker is 1. In planning it returned to a moved object in only 27 to 67% of episodes, against 79 to 99% for the tracker. About half of those failures come from the belief and half from imagining the return. Details are in `PREREGISTRATION.md`.
 
 ## What is established, and what is open
 
@@ -56,7 +56,7 @@ Fix these before the main runs. Scores are defined under Metrics. "k" is the num
 - Refuted if the interval lies within ±0.15.
 - Task A is the negative control: the object and agent are both still while hidden, so the difference should lie within ±10 percentage points.
 
-**H3 — The belief failure causes the planning failure.** On Task B, episodes with a larger decoded position error fail more often at the same k.
+**H3 — The belief failure causes the planning failure.** On Task B, episodes with a larger error in the decoded gap between agent and object fail more often at the same k.
 
 - Supported if the within-k slope excludes 0.
 - If planning succeeds while the readout is at chance, rerun the leak checks, then the state probe, then the state swap. If all three are clean, report it as a finding about the readout.

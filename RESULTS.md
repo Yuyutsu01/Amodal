@@ -112,7 +112,7 @@ The encoder of this seed partly lost the agent's vertical position. Its readout 
 - Five seeds, and one of them has a faulty encoder.
 - H3 and the planning analysis were shaped by the pilot, as the preregistration discloses.
 - The planner's settings were tuned for true dynamics, not for a learned model.
-- No released model has been tested yet.
+- No model designed by others has been tested successfully. We tried LeWorldModel's published design, retrained on our tasks, but could not train it well enough for a fair test. See [LEWM_CHECK.md](LEWM_CHECK.md).
 
 ## Reproducing this
 

@@ -287,7 +287,7 @@ Sixteen weeks, solo. These are planning estimates.
 | 1. Environment (**gate passed**) | 2–4 | Tasks A and B, leak checks, oracle, planner | **Stop and repair** unless the oracle reaches 95% on A and 90% on B and every leak check passes |
 | 2. Pilot (**gate passed**) | 5–6 | AC and tracker, 2 seeds; validate the imagined reveal; preregister | **Stop and repair** unless the tracker's gain is at least 0.9 and readout error on visible frames is at most 0.015, about one pixel (Task B's tolerance is 0.03) |
 | 3. Main result (**done**; see `RESULTS.md`) | 7–9 | All variants, H1 to H3 | **Fork** by the outcome table; every branch is reportable |
-| 4. Generality and fix | 10–12 | LeWorldModel; the fix, if H1 holds | Did the fix move planning as well as gain? |
+| 4. Generality and fix (**closed**: LeWorldModel check inconclusive, see `LEWM_CHECK.md`; no fix, because H1 was refuted) | 10–12 | LeWorldModel; the fix, if H1 holds | Did the fix move planning as well as gain? |
 | 5. Optional tasks | 13–14 | Tasks F and C | None |
 | 6. Write and release | 15–16 | Paper, figures, code | Repeat the literature search |
 

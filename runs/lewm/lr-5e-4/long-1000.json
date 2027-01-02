@@ -1,0 +1,312 @@
+{
+ "memory": "long",
+ "seed": 1000,
+ "steps": 4000,
+ "batch": 32,
+ "lr": 0.0005,
+ "reveal_weight": 5.0,
+ "minutes": 6.2969384829203285,
+ "log": [
+  {
+   "step": 0,
+   "minutes": 0.01,
+   "predict": 2.549988269805908,
+   "sigreg": 2.761741876602173,
+   "readout": 22.83901023864746,
+   "reveal": 0.32693418860435486,
+   "std": 0.17277024686336517
+  },
+  {
+   "step": 500,
+   "minutes": 0.81,
+   "predict": 0.8703057169914246,
+   "sigreg": 0.9707052111625671,
+   "readout": 1.3247026205062866,
+   "reveal": 0.15985244512557983,
+   "std": 0.6156541705131531
+  },
+  {
+   "step": 1000,
+   "minutes": 1.6,
+   "predict": 0.41865378618240356,
+   "sigreg": 0.6832469701766968,
+   "readout": 1.0050368309020996,
+   "reveal": 0.06566067785024643,
+   "std": 0.7661647200584412
+  },
+  {
+   "step": 1500,
+   "minutes": 2.39,
+   "predict": 0.4030224680900574,
+   "sigreg": 0.6986937522888184,
+   "readout": 1.1080619096755981,
+   "reveal": 0.06930778920650482,
+   "std": 0.7592269778251648
+  },
+  {
+   "step": 2000,
+   "minutes": 3.15,
+   "predict": 0.4966281056404114,
+   "sigreg": 0.6020795106887817,
+   "readout": 1.5102274417877197,
+   "reveal": 0.08945050090551376,
+   "std": 0.7861723899841309
+  },
+  {
+   "step": 2500,
+   "minutes": 3.95,
+   "predict": 0.30565595626831055,
+   "sigreg": 0.4928620755672455,
+   "readout": 1.0758755207061768,
+   "reveal": 0.05358731746673584,
+   "std": 0.9291025996208191
+  },
+  {
+   "step": 3000,
+   "minutes": 4.72,
+   "predict": 0.759041965007782,
+   "sigreg": 0.583332896232605,
+   "readout": 1.1003859043121338,
+   "reveal": 0.14834681153297424,
+   "std": 0.7131389379501343
+  },
+  {
+   "step": 3500,
+   "minutes": 5.52,
+   "predict": 0.6156588792800903,
+   "sigreg": 0.525651216506958,
+   "readout": 1.335811972618103,
+   "reveal": 0.11973407119512558,
+   "std": 0.7692210674285889
+  },
+  {
+   "step": 3999,
+   "minutes": 6.29,
+   "predict": 0.8631479740142822,
+   "sigreg": 0.5203183889389038,
+   "readout": 1.4728977680206299,
+   "reveal": 0.16946426033973694,
+   "std": 0.7615185976028442
+  }
+ ],
+ "visible_error": [
+  0.0985187366604805,
+  0.06017095223069191,
+  0.026721177622675896,
+  0.12811030447483063
+ ],
+ "scores": [
+  {
+   "task": "A",
+   "k": 1,
+   "informative": true,
+   "regime": "observed",
+   "head": "reveal",
+   "accuracy": 0.484,
+   "error": 0.2500546023180871
+  },
+  {
+   "task": "A",
+   "k": 1,
+   "informative": true,
+   "regime": "imagined",
+   "head": "reveal",
+   "accuracy": 0.484,
+   "error": 0.2500546023180871
+  },
+  {
+   "task": "A",
+   "k": 4,
+   "informative": true,
+   "regime": "observed",
+   "head": "reveal",
+   "accuracy": 0.478,
+   "error": 0.25001930185736393
+  },
+  {
+   "task": "A",
+   "k": 4,
+   "informative": true,
+   "regime": "imagined",
+   "head": "reveal",
+   "accuracy": 0.478,
+   "error": 0.25002764125658505
+  },
+  {
+   "task": "A",
+   "k": 8,
+   "informative": true,
+   "regime": "observed",
+   "head": "reveal",
+   "accuracy": 0.509,
+   "error": 0.24998257564739357
+  },
+  {
+   "task": "A",
+   "k": 8,
+   "informative": true,
+   "regime": "imagined",
+   "head": "reveal",
+   "accuracy": 0.509,
+   "error": 0.24999065213196095
+  },
+  {
+   "task": "A",
+   "k": 8,
+   "informative": false,
+   "regime": "observed",
+   "head": "reveal",
+   "accuracy": 0.491,
+   "error": 0.25005207530856716
+  },
+  {
+   "task": "A",
+   "k": 8,
+   "informative": false,
+   "regime": "imagined",
+   "head": "reveal",
+   "accuracy": 0.491,
+   "error": 0.250124357672724
+  },
+  {
+   "task": "A",
+   "k": 16,
+   "informative": true,
+   "regime": "observed",
+   "head": "reveal",
+   "accuracy": 0.518,
+   "error": 0.2500522600028339
+  },
+  {
+   "task": "A",
+   "k": 16,
+   "informative": true,
+   "regime": "imagined",
+   "head": "reveal",
+   "accuracy": 0.518,
+   "error": 0.25010214350726256
+  },
+  {
+   "task": "A",
+   "k": 30,
+   "informative": true,
+   "regime": "observed",
+   "head": "reveal",
+   "accuracy": 0.521,
+   "error": 0.25007868731766747
+  },
+  {
+   "task": "A",
+   "k": 30,
+   "informative": true,
+   "regime": "imagined",
+   "head": "reveal",
+   "accuracy": 0.521,
+   "error": 0.25265777057395483
+  },
+  {
+   "task": "B",
+   "k": 8,
+   "regime": "observed",
+   "head": "reveal",
+   "seen": 0.7904874565160305,
+   "body_start": -0.32430107720215384,
+   "gain": 0.7831905194981897,
+   "body": -0.09953694023034534,
+   "error_moved": 0.05979098411652639,
+   "error_not_moved": 0.0236971316734398,
+   "agent_error": 0.10309892757327734
+  },
+  {
+   "task": "B",
+   "k": 8,
+   "regime": "imagined",
+   "head": "reveal",
+   "seen": 0.7780637803460096,
+   "body_start": -0.3178973320403223,
+   "gain": 0.7718472994258495,
+   "body": -0.09952234079419811,
+   "error_moved": 0.06002675809633455,
+   "error_not_moved": 0.02396213714322367,
+   "agent_error": 0.10348263808044528
+  },
+  {
+   "task": "B",
+   "k": 12,
+   "regime": "observed",
+   "head": "reveal",
+   "seen": 0.6980318243256426,
+   "body_start": -0.25102094943666353,
+   "gain": 0.5967567364983715,
+   "body": -0.1361554691602773,
+   "error_moved": 0.08719278881852643,
+   "error_not_moved": 0.02797088389696048,
+   "agent_error": 0.11078699218483355
+  },
+  {
+   "task": "B",
+   "k": 12,
+   "regime": "imagined",
+   "head": "reveal",
+   "seen": 0.6804725311294482,
+   "body_start": -0.244301244099928,
+   "gain": 0.5836654132224984,
+   "body": -0.13390790529545868,
+   "error_moved": 0.08756716183364331,
+   "error_not_moved": 0.028914745648621693,
+   "agent_error": 0.11088502313573403
+  },
+  {
+   "task": "B",
+   "k": 16,
+   "regime": "observed",
+   "head": "reveal",
+   "seen": 0.6569746048788881,
+   "body_start": -0.18052273231787908,
+   "gain": 0.4782214839135749,
+   "body": -0.08389186290640073,
+   "error_moved": 0.09818328817923229,
+   "error_not_moved": 0.02419738881345254,
+   "agent_error": 0.10735259668367877
+  },
+  {
+   "task": "B",
+   "k": 16,
+   "regime": "imagined",
+   "head": "reveal",
+   "seen": 0.634758252349367,
+   "body_start": -0.17177237625371872,
+   "gain": 0.46758680947619813,
+   "body": -0.08331866260970142,
+   "error_moved": 0.09877190328647475,
+   "error_not_moved": 0.025313381270218815,
+   "agent_error": 0.10742202060774932
+  },
+  {
+   "task": "B",
+   "k": 30,
+   "regime": "observed",
+   "head": "reveal",
+   "seen": 0.6595769342993963,
+   "body_start": -0.20689797665902732,
+   "gain": 0.4033276757126026,
+   "body": -0.10939292360277353,
+   "error_moved": 0.1249524156654326,
+   "error_not_moved": 0.026118102068785412,
+   "agent_error": 0.11487830425606493
+  },
+  {
+   "task": "B",
+   "k": 30,
+   "regime": "imagined",
+   "head": "reveal",
+   "seen": 0.6674107448419399,
+   "body_start": -0.2114695734228215,
+   "gain": 0.41412544222719755,
+   "body": -0.11938872390928001,
+   "error_moved": 0.12761090465995034,
+   "error_not_moved": 0.024475984206844492,
+   "agent_error": 0.11354662892598674
+  }
+ ]
+}

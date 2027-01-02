@@ -22,7 +22,7 @@ Most work on object permanence in video world models tests the first, with a pas
 | 1. Environment, leak checks, oracle, planner | Done, all checks passed |
 | 2. Pilot: two models, two seeds | Done, all checks passed |
 | 3. Main runs: six variants, five seeds | **Done.** See [RESULTS.md](RESULTS.md) |
-| 4. A released model (LeWorldModel) as an outside check | Not started |
+| 4. LeWorldModel's published design, retrained on our tasks, as an outside check | Tried; **inconclusive**. See [LEWM_CHECK.md](LEWM_CHECK.md) |
 
 The hypotheses and decision rules are in [PREREGISTRATION.md](PREREGISTRATION.md). It was informed by the pilot, says so at the top, and was **signed before any main run**. The full design is in the [implementation plan](<Permanence under action — implementation plan (revised).md>).
 
@@ -143,7 +143,9 @@ Each run writes a checkpoint (`.pt`) and its scores (`.json`). Two models with t
 | `run_main.py` | Runs the main experiment. It won't start until the preregistration is signed |
 | `phase1_gate.py`, `pilot_gate.py` | Pass or fail checks that end phases 1 and 2 |
 | `results/`, `runs/` | Gate outputs and analyses; pilot models; logs and scores for every run |
-| `tests/` | 153 tests |
+| `lewm.py`, `train_lewm.py`, `lewm_eval.py` | Exploratory: the LeWorldModel check |
+| `third_party/lewm/` | LeWorldModel's model code, unchanged, from [lucas-maes/le-wm](https://github.com/lucas-maes/le-wm) at commit `8edfeb3` (MIT) |
+| `tests/` | 172 tests |
 
 ## Design choices worth knowing
 

@@ -2,3 +2,5 @@ numpy>=2.0
 pillow
 pytest
 torch>=2.5
+einops==0.8.2
+transformers==4.57.3

@@ -5,3 +5,4 @@ __pycache__/
 runs/tuning/
 runs/main/*.pt
 results/main_planning_*.json
+runs/lewm/**/*.pt

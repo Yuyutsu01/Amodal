@@ -1,0 +1,44 @@
+{"step": 0, "minutes": 0.02, "predict": 2.55, "sigreg": 2.7617, "readout": 22.839, "reveal": 0.3269, "std": 0.1728}
+{"step": 500, "minutes": 1.69, "predict": 1.091, "sigreg": 1.0558, "readout": 1.9944, "reveal": 0.1923, "std": 0.5778}
+{"step": 1000, "minutes": 3.23, "predict": 0.2674, "sigreg": 0.6036, "readout": 1.0108, "reveal": 0.0386, "std": 0.7556}
+{"step": 1500, "minutes": 5.01, "predict": 0.3563, "sigreg": 0.5924, "readout": 1.0657, "reveal": 0.0652, "std": 0.8171}
+{"step": 2000, "minutes": 6.51, "predict": 0.7677, "sigreg": 0.5074, "readout": 1.5024, "reveal": 0.1455, "std": 0.8128}
+{"step": 2500, "minutes": 8.5, "predict": 0.244, "sigreg": 0.497, "readout": 1.3634, "reveal": 0.0384, "std": 0.835}
+{"step": 3000, "minutes": 9.87, "predict": 1.0213, "sigreg": 0.4786, "readout": 1.0842, "reveal": 0.1956, "std": 0.7839}
+{"step": 3500, "minutes": 11.33, "predict": 0.5944, "sigreg": 0.4014, "readout": 0.6197, "reveal": 0.1097, "std": 0.7993}
+{"step": 4000, "minutes": 12.79, "predict": 0.4642, "sigreg": 0.339, "readout": 0.1629, "reveal": 0.0843, "std": 0.8985}
+{"step": 4500, "minutes": 14.3, "predict": 0.3611, "sigreg": 0.3547, "readout": 0.1359, "reveal": 0.0646, "std": 0.8834}
+{"step": 5000, "minutes": 15.69, "predict": 0.8697, "sigreg": 0.3655, "readout": 0.7355, "reveal": 0.1667, "std": 0.8674}
+{"step": 5500, "minutes": 17.22, "predict": 0.3466, "sigreg": 0.3303, "readout": 0.1449, "reveal": 0.0618, "std": 0.9305}
+{"step": 6000, "minutes": 18.45, "predict": 0.4977, "sigreg": 0.3073, "readout": 0.3097, "reveal": 0.0925, "std": 0.9606}
+{"step": 6500, "minutes": 19.23, "predict": 0.6401, "sigreg": 0.3316, "readout": 0.233, "reveal": 0.1219, "std": 0.8854}
+{"step": 7000, "minutes": 20.02, "predict": 0.7609, "sigreg": 0.3251, "readout": 0.5315, "reveal": 0.1443, "std": 0.9011}
+{"step": 7500, "minutes": 20.8, "predict": 0.717, "sigreg": 0.3312, "readout": 0.5274, "reveal": 0.1376, "std": 0.8736}
+{"step": 8000, "minutes": 21.59, "predict": 0.3433, "sigreg": 0.3025, "readout": 0.0435, "reveal": 0.0635, "std": 0.969}
+{"step": 8500, "minutes": 22.37, "predict": 0.2459, "sigreg": 0.2727, "readout": 0.3594, "reveal": 0.0436, "std": 1.021}
+{"step": 9000, "minutes": 23.14, "predict": 0.5697, "sigreg": 0.3259, "readout": 0.7564, "reveal": 0.1081, "std": 0.9387}
+{"step": 9500, "minutes": 23.91, "predict": 0.1835, "sigreg": 0.2601, "readout": 0.1192, "reveal": 0.0331, "std": 0.9125}
+{"step": 10000, "minutes": 24.69, "predict": 0.1712, "sigreg": 0.2894, "readout": 0.0769, "reveal": 0.0307, "std": 1.0036}
+{"step": 10500, "minutes": 25.48, "predict": 0.432, "sigreg": 0.2896, "readout": 0.368, "reveal": 0.0807, "std": 1.0373}
+{"step": 11000, "minutes": 26.27, "predict": 0.2257, "sigreg": 0.2656, "readout": 0.2251, "reveal": 0.0406, "std": 0.9929}
+{"step": 11500, "minutes": 27.07, "predict": 0.4766, "sigreg": 0.2986, "readout": 0.2061, "reveal": 0.0915, "std": 0.9487}
+{"step": 12000, "minutes": 27.86, "predict": 0.1344, "sigreg": 0.2597, "readout": 0.1262, "reveal": 0.0233, "std": 0.9881}
+{"step": 12500, "minutes": 28.63, "predict": 0.2031, "sigreg": 0.2881, "readout": 0.1017, "reveal": 0.0372, "std": 0.9826}
+{"step": 13000, "minutes": 29.38, "predict": 0.5142, "sigreg": 0.2728, "readout": 0.3229, "reveal": 0.0987, "std": 1.0046}
+{"step": 13500, "minutes": 30.13, "predict": 0.1205, "sigreg": 0.2813, "readout": 0.1012, "reveal": 0.02, "std": 0.9469}
+{"step": 14000, "minutes": 30.92, "predict": 0.3007, "sigreg": 0.2434, "readout": 0.1917, "reveal": 0.0554, "std": 1.0523}
+{"step": 14500, "minutes": 31.68, "predict": 0.5884, "sigreg": 0.274, "readout": 0.4274, "reveal": 0.1138, "std": 0.9886}
+{"step": 15000, "minutes": 32.43, "predict": 0.3813, "sigreg": 0.2925, "readout": 0.3035, "reveal": 0.0716, "std": 1.0341}
+{"step": 15500, "minutes": 33.19, "predict": 0.4534, "sigreg": 0.2779, "readout": 0.4025, "reveal": 0.0871, "std": 0.9287}
+{"step": 15999, "minutes": 33.96, "predict": 0.2109, "sigreg": 0.3049, "readout": 0.6495, "reveal": 0.039, "std": 0.9299}
+{'task': 'A', 'k': 1, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.016}
+{'task': 'A', 'k': 4, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.014}
+{'task': 'A', 'k': 8, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.014}
+{'task': 'A', 'k': 8, 'informative': False, 'regime': 'observed', 'head': 'reveal', 'accuracy': 0.509, 'error': 0.25}
+{'task': 'A', 'k': 16, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.01}
+{'task': 'A', 'k': 30, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.013}
+{'task': 'B', 'k': 8, 'regime': 'observed', 'head': 'reveal', 'seen': 0.884, 'body_start': -0.08, 'gain': 0.819, 'body': -0.006, 'error_moved': 0.037, 'error_not_moved': 0.01, 'agent_error': 0.029}
+{'task': 'B', 'k': 12, 'regime': 'observed', 'head': 'reveal', 'seen': 0.875, 'body_start': -0.153, 'gain': 0.841, 'body': -0.145, 'error_moved': 0.059, 'error_not_moved': 0.01, 'agent_error': 0.038}
+{'task': 'B', 'k': 16, 'regime': 'observed', 'head': 'reveal', 'seen': 0.801, 'body_start': -0.103, 'gain': 0.706, 'body': -0.076, 'error_moved': 0.067, 'error_not_moved': 0.009, 'agent_error': 0.039}
+{'task': 'B', 'k': 30, 'regime': 'observed', 'head': 'reveal', 'seen': 0.751, 'body_start': -0.123, 'gain': 0.678, 'body': -0.123, 'error_moved': 0.089, 'error_not_moved': 0.01, 'agent_error': 0.047}
+visible-frame readout error (agent x, y, object x, y): [0.07002101838588715, 0.05833718925714493, 0.009902723133563995, 0.005478591658174992]

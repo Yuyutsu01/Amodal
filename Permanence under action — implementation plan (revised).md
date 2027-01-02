@@ -18,7 +18,7 @@ This is a hypothesis. Each outcome gives a paper:
 | Yes | Yes | First positive evidence of permanence under action in this model family |
 | No | No | Forgetting comes first; the paper is a retention characterisation |
 
-**Pilot result, Dec 31, 2026 (two seeds):** the second row looks most likely. The model remembered every time and scored 0.93 and 0.95 on updating, where the tracker is 1. In planning it returned to a moved object in only 27 to 67% of episodes, against 79 to 99% for the tracker. In the pilot, about half of those failures came from the belief. On the five main seeds it was about two thirds (see `RESULTS.md`). Details are in `PREREGISTRATION.md`.
+**Pilot result, Dec 31, 2026 (two seeds):** the second row looks most likely. The model remembered every time and scored 0.93 and 0.95 on updating, where the tracker is 1. In planning it returned to a moved object in only 27 to 67% of episodes, against 79 to 99% for the tracker. In the pilot, about half of those failures came from the belief. On the five main seeds it looked like about two thirds, but a later check showed that the model's state holds the position precisely and that most of the loss is in reading its imagined view (see `RESULTS.md`). Details are in `PREREGISTRATION.md`.
 
 ## What is established, and what is open
 

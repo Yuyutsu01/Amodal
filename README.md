@@ -34,7 +34,7 @@ Five seeds per model, tested with rules that were fixed and made public in advan
 | --- | --- |
 | H1. Remembering clearly exceeds updating | **Refuted** |
 | H2. Actions help updating, not remembering | **Supported**, but nearly guaranteed by the design |
-| H3. Errors in the model's belief go with planning failures | **Supported** |
+| H3. Errors in the decoded belief go with planning failures | **Supported** |
 
 | Mean over five seeds | Action-conditioned JEPA | Supervised tracker (ceiling) |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Five seeds per model, tested with rules that were fixed and made public in advan
 | Planning: returns to an object it moved | 34 to 61% | 89 to 99% |
 | Planning: returns to an object it did not move | 81 to 85% | 100% |
 
-**The model knows roughly where the object went, but not precisely enough to act on reliably.** An exploratory test puts about two thirds of its failures on moved objects down to an imprecise belief, and the rest to imagining the return trip badly. On moved objects it even does worse than a policy that uses no vision at all (97%), though that policy manages only 51 to 54% when the object did not move.
+**The model knows where the object went, but loses precision when it imagines seeing it.** In an exploratory test, a planner with the true physics succeeds in 66% of episodes with moved objects when it uses the model's imagined view, and in 99% when it reads the model's internal state directly. (An earlier version of this page blamed an imprecise belief. That was wrong.) On moved objects it even does worse than a policy that uses no vision at all (97%), though that policy manages only 51 to 54% when the object did not move.
 
 ## The two tasks
 
@@ -138,14 +138,14 @@ Each run writes a checkpoint (`.pt`) and its scores (`.json`). Two models with t
 | `train.py` | Trains one variant |
 | `planning_eval.py` | Planning success and the H3 test |
 | `analysis.py` | Applies the preregistered decision rules |
-| `failure_source.py` | Exploratory: do planning failures come from the belief or the imagined return? |
+| `failure_source.py`, `belief_checks.py` | Exploratory: where do planning failures come from? The second corrects how the first was read |
 | `freeze.py`, `frozen.json` | Hashes of the frozen code and evaluation episodes, and a check against them |
 | `run_main.py` | Runs the main experiment. It won't start until the preregistration is signed |
 | `phase1_gate.py`, `pilot_gate.py` | Pass or fail checks that end phases 1 and 2 |
 | `results/`, `runs/` | Gate outputs and analyses; pilot models; logs and scores for every run |
 | `lewm.py`, `train_lewm.py`, `lewm_eval.py` | Exploratory: the LeWorldModel check |
 | `third_party/lewm/` | LeWorldModel's model code, unchanged, from [lucas-maes/le-wm](https://github.com/lucas-maes/le-wm) at commit `8edfeb3` (MIT) |
-| `tests/` | 172 tests |
+| `tests/` | 177 tests |
 
 ## Design choices worth knowing
 

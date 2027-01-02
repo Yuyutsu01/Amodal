@@ -4,7 +4,7 @@ Main experiment, run Jan 1 to 2, 2027: six variants, five seeds each (2000 to 20
 
 ## In short
 
-A small action-conditioned JEPA remembers a hidden object and updates its position when its own actions move it. Its updating is close to that of a network trained on the true positions. **Yet when it must plan its way back to an object it moved, it succeeds in only 34 to 61% of episodes, against 89 to 99% for that network.**
+A small action-conditioned JEPA remembers a hidden object and updates its position when its own actions move it. Its updating is close to that of a network trained on the true positions. **Yet when it must plan its way back to an object it moved, it succeeds in only 34 to 61% of episodes, against 89 to 99% for that network.** An exploratory test suggests why: its internal state holds the position precisely, but much of that precision is lost in what it imagines seeing, and in how that is read.
 
 ## Preregistered tests
 
@@ -51,7 +51,7 @@ Means over five seeds, read from the imagined reveal while the model watches the
 
 Object gain is 1 for perfect updating and 0 for none. Chance on Task A is 50%.
 
-- **Updating fades with time.** The JEPA's gain falls from 0.99 to 0.84 as the object stays hidden longer. The tracker's barely changes.
+- **Updating fades with time.** The JEPA's gain falls from 0.99 to 0.84 as the object stays hidden longer. The tracker's barely changes. Read from the state by the linear probe, the JEPA's gain falls less, from 0.97 to 0.89.
 - **The no-reveal model still holds the memory.** A linear probe on its state finds the right cell every time. It was never trained to predict an open lid after a closed one, so its imagined reveal cannot show this. Even by the probe, it does not update.
 - **Task A is at its ceiling.** It shows that models remember, and cannot rank them.
 
@@ -81,26 +81,57 @@ Mean success over five seeds, 200 episodes per condition. In Task B the agent mu
 
 ### Where the failures come from
 
-*Exploratory: this test was not preregistered, and it was run after the main results were seen.*
+*Exploratory: none of this was preregistered, and it was run after the main results were seen.*
 
-Each model's belief at the end of the hidden script was handed to a planner that uses the true physics. Failures that remain come from the belief. Failures that disappear came from the way the model imagined the return trip. Success on **moved** objects, averaged over k = 8, 12 and 16 and five seeds:
+> **Correction, Jan 2, 2027.** An earlier version of this section said that most of the JEPA's failures come from an imprecise belief. **That was wrong.** The belief had been read only through the imagined reveal. Read directly from the model's internal state, it is precise enough for nearly every episode.
+
+**First test.** What the model imagines seeing at the end of the hidden script was turned into positions and handed to a planner that uses the true physics. Success on **moved** objects, averaged over k = 8, 12 and 16 and five seeds:
 
 | Plan made with | Action-conditioned JEPA | Reconstruction |
 | --- | --- | --- |
-| The model's belief and its own imagination | 51% | 54% |
-| The model's belief and the true physics | 66% | 81% |
+| The model's own imagination throughout | 51% | 54% |
+| Positions from the imagined reveal, and the true physics | 66% | 81% |
 | The same, but told where the **agent** really is | 78% | 76% |
 | The same, but told where the **object** really is | 74% | 87% |
 | Rise from using the true physics (95% interval) | 15 points (10 to 21) | 27 points (11 to 42) |
-| **Share of failures left, which come from the belief** | **69%** (62 to 78% by seed) | **42%** (31 to 69% by seed) |
+| Share of failures left | 69% (62 to 78% by seed) | 42% (31 to 69% by seed) |
 
-- **For the JEPA, most failures come from the belief.** It is roughly right, but the task allows a final gap of only 0.03, and on moved objects the belief about that gap is further off than this in 34% of episodes.
-- **The JEPA misplaces itself as well as the object.** Correcting either one helps by a similar amount.
-- **The reconstruction model fails for a different reason.** Its belief supports better planning than the JEPA's (81% against 66%), but it loses more when it imagines the return.
-- **This corrects the pilot.** On two seeds, and at k = 8 and 16 only, the split for the JEPA looked about even.
-- The split is approximate. Errors from the two sources can cancel or add up within an episode.
+**Second test.** The failures left could come from what the model knows, or from how that knowledge is read out. So the same planner was given other readings of the same models:
 
-Objects that were not moved show the same pattern: success rises from 85% to 90% for the JEPA and from 81% to 92% for the reconstruction model. The JEPA's rise is too small to be sure of (interval −1 to 11 points).
+| Positions read from | JEPA: gap error | JEPA: success | Reconstruction: gap error | Reconstruction: success |
+| --- | --- | --- | --- | --- |
+| Imagined reveal, original readout | 0.027 | 66% | 0.020 | 81% |
+| Imagined reveal, new readout trained on imagined reveals | 0.014 | 91% | 0.012 | 93% |
+| Internal state, linear probe saved with the model | 0.014 | 91% | 0.011 | 95% |
+| Internal state, larger probe | **0.007** | **99%** (98 to 100) | 0.009 | 96% (95 to 98) |
+
+Gap error is the mean error in the distance from agent to object, on moved objects. The task allows 0.03.
+
+- **The model knows where the object is.** Given its internal state, the planner succeeds in 99% of episodes. That leaves 2% of the original failures.
+- **Most of the lost precision is in the reading.** The original readout was trained only on real frames, and it misreads imagined ones. A readout trained on imagined reveals raises success by 25 points (22 to 28). The reveal itself loses a further 8 points or so.
+- **Imagining the return trip costs about 15 points.** Part of that may be the same misreading, because the model's plans are scored through the same readout. This has not been separated.
+- **Objects that were not moved show the same pattern.** For the JEPA, success rises from 85% with its own imagination to 90% with the true physics, and to 100% with its state read by the larger probe.
+- **The tracker is a clean baseline.** Given its own belief and the true physics, it succeeds in 100% of episodes, against 95% with its own imagination.
+
+**What this does not show**
+
+- A probe shows that the information is present, not that the model uses it.
+- Both probes and the new readout were trained on true positions of hidden objects, which the model itself never receives. The improvement is a diagnosis, not a fix.
+- The split is approximate. Errors from different sources can cancel or add up within an episode.
+
+### H3 and episode type
+
+*Also exploratory.* Moved episodes have larger errors and also fail more, which alone would produce a slope.
+
+| Slope of failure on gap error | Action-conditioned JEPA | Reconstruction |
+| --- | --- | --- |
+| As preregistered | 0.307 (0.119 to 0.495) | 0.440 (0.184 to 0.696) |
+| Allowing for episode type | 0.228 (0.032 to 0.425) | 0.405 (0.150 to 0.661) |
+| Moved episodes only | 0.258 (−0.030 to 0.546) | 0.392 (0.106 to 0.679) |
+| Not-moved episodes only | 0.124 (0.031 to 0.217) | 0.452 (0.215 to 0.689) |
+
+- **The verdict on H3 stands, but the link is weaker than it looked.** Within the JEPA's moved episodes alone, the interval includes zero, mostly because of seed 2003.
+- H3's error is read from the imagined reveal. So it links failure to errors in what the model *imagines seeing*, not to errors in what it knows.
 
 ### Seed 2003
 
@@ -121,6 +152,7 @@ The encoder of this seed partly lost the agent's vertical position. Its readout 
 | [results/main_analysis.json](results/main_analysis.json) | The preregistered tests |
 | [results/main_planning.json](results/main_planning.json) | Every planning episode |
 | [results/failure_source.json](results/failure_source.json) | The exploratory test of where failures come from |
+| [results/belief_checks.json](results/belief_checks.json) | The second test, the tracker baseline and the H3 slopes by episode type |
 | `runs/main/` | Scores and training logs for all 30 models |
 
 ```

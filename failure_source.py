@@ -6,6 +6,9 @@ Exploratory; not part of the preregistered tests. Each model's decoded belief at
 script is handed to a planner that uses the true physics. Failures that remain come from the
 belief. Failures that disappear came from the model's imagined return. Episodes are the ones in
 results/main_planning.json, so the model's own success is read from there. Needs runs/main/*.pt.
+
+The belief here is read from the imagined reveal, so "from the belief" includes errors made in imagining
+or reading that reveal. belief_checks.py shows that these, not the model's state, are the larger part.
 """
 import json
 from pathlib import Path

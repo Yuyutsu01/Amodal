@@ -21,25 +21,29 @@ Most work on object permanence in video world models tests the first, with a pas
 | --- | --- |
 | 1. Environment, leak checks, oracle, planner | Done, all checks passed |
 | 2. Pilot: two models, two seeds | Done, all checks passed |
-| 3. Main runs: six variants, five seeds | Variants built and tested; **main runs not started** |
+| 3. Main runs: six variants, five seeds | **Done.** See [RESULTS.md](RESULTS.md) |
+| 4. A released model (LeWorldModel) as an outside check | Not started |
 
 The hypotheses and decision rules are in [PREREGISTRATION.md](PREREGISTRATION.md). It was informed by the pilot, says so at the top, and was **signed before any main run**. The full design is in the [implementation plan](<Permanence under action — implementation plan (revised).md>).
 
-## Pilot results
+## Results
 
-These come from two pilot seeds. They check that the method works and **are not the final results**.
+Five seeds per model, tested with rules that were fixed and made public in advance. Full tables and caveats are in [RESULTS.md](RESULTS.md).
 
-| Measure | k = 8 | k = 12 | k = 16 | k = 30 |
-| --- | --- | --- | --- | --- |
-| **Remembering** (Task A accuracy; chance is 50%): JEPA | 100% | – | 100% | 100% |
-| **Updating** (Task B object gain; 1 is perfect, 0 is none): JEPA | 0.98 | 0.93 | 0.89 | 0.88 |
-| Updating: supervised tracker (ceiling) | 1.00 | 1.00 | 0.99 | 0.97 |
+| Hypothesis | Verdict |
+| --- | --- |
+| H1. Remembering clearly exceeds updating | **Refuted** |
+| H2. Actions help updating, not remembering | **Supported**, but nearly guaranteed by the design |
+| H3. Errors in the model's belief go with planning failures | **Supported** |
 
-`k` is the number of steps the object stays hidden.
+| Mean over five seeds | Action-conditioned JEPA | Supervised tracker (ceiling) |
+| --- | --- | --- |
+| Remembering: Task A accuracy | 100% | 100% |
+| Updating: object gain, 8 to 30 hidden steps | 0.99 falling to 0.84 | 0.97 to 0.99 |
+| Planning: returns to an object it moved | 34 to 61% | 89 to 99% |
+| Planning: returns to an object it did not move | 81 to 85% | 100% |
 
-- The JEPA remembers every time and updates nearly as well as a model trained on the true positions.
-- This points **against** our first hypothesis, that remembering would clearly exceed updating. We kept the hypothesis as written and disclosed the pilot result next to it.
-- **Planning is much weaker.** When the agent must return to an object it pushed out of sight, the JEPA succeeds in 27 to 67% of episodes and the tracker in 79 to 99%. About half of the failures come from an imprecise belief, and half from imagining the return trip.
+**The model knows roughly where the object went, but not precisely enough to act on reliably.** On moved objects it even does worse than a policy that uses no vision at all (97%), though that policy manages only 51 to 54% when the object did not move.
 
 ## The two tasks
 
@@ -100,7 +104,13 @@ python show_episodes.py
 python pilot_gate.py --seeds 1000 1001
 ```
 
-**Plan with the trained models** (about 15 minutes):
+**Check the main results** from the saved scores (seconds, no GPU needed):
+
+```
+python analysis.py
+```
+
+**Plan with the pilot models** (about 15 minutes):
 
 ```
 python planning_eval.py ac-1000 ac-1001 --out results/pilot_planning.json
@@ -112,7 +122,7 @@ python planning_eval.py ac-1000 ac-1001 --out results/pilot_planning.json
 python train.py --variant ac --seed 1 --out runs/tuning
 ```
 
-Each run writes a checkpoint (`.pt`) and its scores (`.json`). Two models with the same seed train on the same episodes, so they can be compared seed by seed. Seeds 2000 to 2004 are reserved for the main runs.
+Each run writes a checkpoint (`.pt`) and its scores (`.json`). Two models with the same seed train on the same episodes, so they can be compared seed by seed. Seeds 2000 to 2004 were used for the main runs.
 
 ## What is where
 
@@ -131,7 +141,7 @@ Each run writes a checkpoint (`.pt`) and its scores (`.json`). Two models with t
 | `freeze.py`, `frozen.json` | Hashes of the frozen code and evaluation episodes, and a check against them |
 | `run_main.py` | Runs the main experiment. It won't start until the preregistration is signed |
 | `phase1_gate.py`, `pilot_gate.py` | Pass or fail checks that end phases 1 and 2 |
-| `results/`, `runs/` | Gate outputs; pilot models, logs and scores |
+| `results/`, `runs/` | Gate outputs and analyses; pilot models; logs and scores for every run |
 | `tests/` | 148 tests |
 
 ## Design choices worth knowing

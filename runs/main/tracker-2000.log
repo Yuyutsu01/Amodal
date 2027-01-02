@@ -1,0 +1,54 @@
+{"step": 0, "minutes": 0.01, "track": 28.5636}
+{"step": 500, "minutes": 0.45, "track": 0.1433}
+{"step": 1000, "minutes": 0.88, "track": 0.1136}
+{"step": 1500, "minutes": 1.34, "track": 0.1119}
+{"step": 2000, "minutes": 1.77, "track": 0.0881}
+{"step": 2500, "minutes": 2.21, "track": 0.1158}
+{"step": 3000, "minutes": 2.68, "track": 0.102}
+{"step": 3500, "minutes": 3.12, "track": 0.1171}
+{"step": 4000, "minutes": 3.55, "track": 0.0756}
+{"step": 4500, "minutes": 4.01, "track": 0.0307}
+{"step": 5000, "minutes": 4.46, "track": 0.0772}
+{"step": 5500, "minutes": 4.89, "track": 0.1501}
+{"step": 6000, "minutes": 5.34, "track": 0.1133}
+{"step": 6500, "minutes": 5.79, "track": 0.0664}
+{"step": 7000, "minutes": 6.22, "track": 0.1518}
+{"step": 7500, "minutes": 6.66, "track": 0.0786}
+{"step": 8000, "minutes": 7.12, "track": 0.0812}
+{"step": 8500, "minutes": 7.57, "track": 0.0418}
+{"step": 9000, "minutes": 8.03, "track": 0.0652}
+{"step": 9500, "minutes": 8.48, "track": 0.0652}
+{"step": 10000, "minutes": 8.96, "track": 0.0594}
+{"step": 10500, "minutes": 9.41, "track": 0.0257}
+{"step": 11000, "minutes": 9.85, "track": 0.0633}
+{"step": 11500, "minutes": 10.29, "track": 0.0496}
+{"step": 12000, "minutes": 10.75, "track": 0.0854}
+{"step": 12500, "minutes": 11.17, "track": 0.0795}
+{"step": 13000, "minutes": 11.63, "track": 0.1121}
+{"step": 13500, "minutes": 12.09, "track": 0.1203}
+{"step": 14000, "minutes": 12.54, "track": 0.0722}
+{"step": 14500, "minutes": 12.98, "track": 0.0997}
+{"step": 15000, "minutes": 13.43, "track": 0.0621}
+{"step": 15500, "minutes": 13.87, "track": 0.086}
+{"step": 15999, "minutes": 14.32, "track": 0.0735}
+{'task': 'A', 'k': 1, 'informative': True, 'regime': 'observed', 'head': 'track', 'accuracy': 1.0, 'error': 0.002}
+{'task': 'A', 'k': 1, 'informative': True, 'regime': 'imagined', 'head': 'track', 'accuracy': 1.0, 'error': 0.002}
+{'task': 'A', 'k': 4, 'informative': True, 'regime': 'observed', 'head': 'track', 'accuracy': 1.0, 'error': 0.002}
+{'task': 'A', 'k': 4, 'informative': True, 'regime': 'imagined', 'head': 'track', 'accuracy': 1.0, 'error': 0.003}
+{'task': 'A', 'k': 8, 'informative': True, 'regime': 'observed', 'head': 'track', 'accuracy': 1.0, 'error': 0.002}
+{'task': 'A', 'k': 8, 'informative': True, 'regime': 'imagined', 'head': 'track', 'accuracy': 1.0, 'error': 0.004}
+{'task': 'A', 'k': 8, 'informative': False, 'regime': 'observed', 'head': 'track', 'accuracy': 0.491, 'error': 0.25}
+{'task': 'A', 'k': 8, 'informative': False, 'regime': 'imagined', 'head': 'track', 'accuracy': 0.491, 'error': 0.25}
+{'task': 'A', 'k': 16, 'informative': True, 'regime': 'observed', 'head': 'track', 'accuracy': 1.0, 'error': 0.003}
+{'task': 'A', 'k': 16, 'informative': True, 'regime': 'imagined', 'head': 'track', 'accuracy': 1.0, 'error': 0.008}
+{'task': 'A', 'k': 30, 'informative': True, 'regime': 'observed', 'head': 'track', 'accuracy': 1.0, 'error': 0.005}
+{'task': 'A', 'k': 30, 'informative': True, 'regime': 'imagined', 'head': 'track', 'accuracy': 1.0, 'error': 0.015}
+{'task': 'B', 'k': 8, 'regime': 'observed', 'head': 'track', 'seen': 1.003, 'body_start': -0.001, 'gain': 0.989, 'body': 0.0, 'error_moved': 0.003, 'error_not_moved': 0.001, 'agent_error': 0.002}
+{'task': 'B', 'k': 8, 'regime': 'imagined', 'head': 'track', 'seen': 1.004, 'body_start': -0.001, 'gain': 0.987, 'body': 0.001, 'error_moved': 0.003, 'error_not_moved': 0.001, 'agent_error': 0.002}
+{'task': 'B', 'k': 12, 'regime': 'observed', 'head': 'track', 'seen': 0.999, 'body_start': -0.006, 'gain': 0.99, 'body': -0.006, 'error_moved': 0.004, 'error_not_moved': 0.001, 'agent_error': 0.003}
+{'task': 'B', 'k': 12, 'regime': 'imagined', 'head': 'track', 'seen': 1.0, 'body_start': -0.007, 'gain': 0.989, 'body': -0.006, 'error_moved': 0.004, 'error_not_moved': 0.001, 'agent_error': 0.003}
+{'task': 'B', 'k': 16, 'regime': 'observed', 'head': 'track', 'seen': 0.996, 'body_start': -0.002, 'gain': 0.984, 'body': -0.009, 'error_moved': 0.005, 'error_not_moved': 0.002, 'agent_error': 0.003}
+{'task': 'B', 'k': 16, 'regime': 'imagined', 'head': 'track', 'seen': 0.998, 'body_start': -0.003, 'gain': 0.983, 'body': -0.009, 'error_moved': 0.006, 'error_not_moved': 0.002, 'agent_error': 0.003}
+{'task': 'B', 'k': 30, 'regime': 'observed', 'head': 'track', 'seen': 0.993, 'body_start': -0.027, 'gain': 0.97, 'body': -0.022, 'error_moved': 0.011, 'error_not_moved': 0.003, 'agent_error': 0.005}
+{'task': 'B', 'k': 30, 'regime': 'imagined', 'head': 'track', 'seen': 0.996, 'body_start': -0.029, 'gain': 0.971, 'body': -0.023, 'error_moved': 0.012, 'error_not_moved': 0.003, 'agent_error': 0.006}
+visible-frame readout error (agent x, y, object x, y): None

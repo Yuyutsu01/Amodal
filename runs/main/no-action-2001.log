@@ -1,0 +1,74 @@
+{"step": 0, "minutes": 0.01, "predict": 0.0708, "reg": 0.9644, "readout": 32.1295, "state_probe": 25.7379, "reveal": 0.01, "closed": 0.0108, "peek": 0.0101, "std": 0.0345, "rank": 4.525}
+{"step": 500, "minutes": 0.58, "predict": 3.4647, "reg": 0.1783, "readout": 0.4135, "state_probe": 1.4956, "reveal": 0.5933, "closed": 0.2274, "peek": 0.2708, "std": 0.9609, "rank": 18.7579}
+{"step": 1000, "minutes": 1.12, "predict": 3.7119, "reg": 0.1173, "readout": 0.4621, "state_probe": 0.9737, "reveal": 0.6951, "closed": 0.1259, "peek": 0.1106, "std": 1.0052, "rank": 27.3434}
+{"step": 1500, "minutes": 1.69, "predict": 3.1163, "reg": 0.1094, "readout": 0.1236, "state_probe": 0.4621, "reveal": 0.5879, "closed": 0.124, "peek": 0.0527, "std": 1.0475, "rank": 29.3051}
+{"step": 2000, "minutes": 2.23, "predict": 3.3707, "reg": 0.0853, "readout": 0.3672, "state_probe": 0.5732, "reveal": 0.6402, "closed": 0.1235, "peek": 0.0461, "std": 1.0782, "rank": 32.1984}
+{"step": 2500, "minutes": 2.8, "predict": 3.3578, "reg": 0.0798, "readout": 0.4945, "state_probe": 0.8868, "reveal": 0.6474, "closed": 0.0772, "peek": 0.0438, "std": 1.0605, "rank": 32.8298}
+{"step": 3000, "minutes": 3.36, "predict": 3.2912, "reg": 0.0766, "readout": 0.1328, "state_probe": 0.2898, "reveal": 0.6354, "closed": 0.0826, "peek": 0.0315, "std": 1.0714, "rank": 34.9433}
+{"step": 3500, "minutes": 3.91, "predict": 2.7973, "reg": 0.0863, "readout": 0.2917, "state_probe": 0.5718, "reveal": 0.5445, "closed": 0.0498, "peek": 0.0249, "std": 1.0807, "rank": 34.0342}
+{"step": 4000, "minutes": 4.47, "predict": 2.9337, "reg": 0.0786, "readout": 0.3637, "state_probe": 1.1003, "reveal": 0.5781, "closed": 0.0214, "peek": 0.022, "std": 1.0778, "rank": 37.9181}
+{"step": 4500, "minutes": 5.02, "predict": 3.5758, "reg": 0.0937, "readout": 0.3412, "state_probe": 0.7168, "reveal": 0.702, "closed": 0.0418, "peek": 0.0241, "std": 1.0976, "rank": 33.3473}
+{"step": 5000, "minutes": 5.6, "predict": 3.1929, "reg": 0.0722, "readout": 0.3436, "state_probe": 1.0024, "reveal": 0.6281, "closed": 0.0336, "peek": 0.0188, "std": 1.0953, "rank": 37.1369}
+{"step": 5500, "minutes": 6.17, "predict": 3.0848, "reg": 0.0708, "readout": 0.1327, "state_probe": 0.4887, "reveal": 0.6057, "closed": 0.0402, "peek": 0.0161, "std": 1.0466, "rank": 36.6991}
+{"step": 6000, "minutes": 6.72, "predict": 3.7243, "reg": 0.0587, "readout": 0.3453, "state_probe": 1.0233, "reveal": 0.735, "closed": 0.032, "peek": 0.0174, "std": 1.064, "rank": 39.5111}
+{"step": 6500, "minutes": 7.3, "predict": 2.739, "reg": 0.0883, "readout": 0.0323, "state_probe": 0.0975, "reveal": 0.5447, "closed": 0.0017, "peek": 0.0137, "std": 1.0607, "rank": 34.234}
+{"step": 7000, "minutes": 7.89, "predict": 2.8444, "reg": 0.0702, "readout": 0.0874, "state_probe": 0.4368, "reveal": 0.5599, "closed": 0.0337, "peek": 0.011, "std": 1.0633, "rank": 37.6876}
+{"step": 7500, "minutes": 8.43, "predict": 3.1864, "reg": 0.0779, "readout": 0.0428, "state_probe": 0.1579, "reveal": 0.625, "closed": 0.0518, "peek": 0.0094, "std": 1.0902, "rank": 34.7914}
+{"step": 8000, "minutes": 8.96, "predict": 3.1818, "reg": 0.0565, "readout": 0.0535, "state_probe": 0.5436, "reveal": 0.628, "closed": 0.0312, "peek": 0.0104, "std": 1.0634, "rank": 40.982}
+{"step": 8500, "minutes": 9.52, "predict": 2.9865, "reg": 0.0539, "readout": 0.1006, "state_probe": 0.8923, "reveal": 0.5901, "closed": 0.0268, "peek": 0.0092, "std": 1.0843, "rank": 38.5901}
+{"step": 9000, "minutes": 10.08, "predict": 3.1661, "reg": 0.0569, "readout": 0.0446, "state_probe": 0.5337, "reveal": 0.6267, "closed": 0.0249, "peek": 0.0078, "std": 1.0732, "rank": 38.918}
+{"step": 9500, "minutes": 10.62, "predict": 3.0587, "reg": 0.0565, "readout": 0.0368, "state_probe": 0.6241, "reveal": 0.6048, "closed": 0.0275, "peek": 0.007, "std": 1.0562, "rank": 38.368}
+{"step": 10000, "minutes": 11.19, "predict": 3.2689, "reg": 0.0637, "readout": 0.0367, "state_probe": 0.6411, "reveal": 0.6472, "closed": 0.0268, "peek": 0.0059, "std": 1.0672, "rank": 38.0012}
+{"step": 10500, "minutes": 11.73, "predict": 2.9084, "reg": 0.0757, "readout": 0.0218, "state_probe": 0.1971, "reveal": 0.5756, "closed": 0.0243, "peek": 0.0062, "std": 1.055, "rank": 35.0897}
+{"step": 11000, "minutes": 12.3, "predict": 3.4688, "reg": 0.0469, "readout": 0.0281, "state_probe": 0.7522, "reveal": 0.6866, "closed": 0.0295, "peek": 0.0064, "std": 1.0663, "rank": 37.7469}
+{"step": 11500, "minutes": 12.84, "predict": 3.2149, "reg": 0.0634, "readout": 0.0117, "state_probe": 0.1058, "reveal": 0.6348, "closed": 0.037, "peek": 0.0038, "std": 1.0584, "rank": 38.1199}
+{"step": 12000, "minutes": 13.4, "predict": 2.7617, "reg": 0.0553, "readout": 0.0099, "state_probe": 0.3625, "reveal": 0.5464, "closed": 0.0254, "peek": 0.0042, "std": 1.071, "rank": 33.4508}
+{"step": 12500, "minutes": 13.97, "predict": 3.0904, "reg": 0.049, "readout": 0.0139, "state_probe": 0.5824, "reveal": 0.6132, "closed": 0.0209, "peek": 0.0036, "std": 1.0598, "rank": 43.4376}
+{"step": 13000, "minutes": 14.53, "predict": 2.7493, "reg": 0.0627, "readout": 0.0072, "state_probe": 0.0715, "reveal": 0.5491, "closed": 0.0004, "peek": 0.0033, "std": 1.0714, "rank": 38.4302}
+{"step": 13500, "minutes": 15.11, "predict": 2.9575, "reg": 0.0621, "readout": 0.0058, "state_probe": 0.1056, "reveal": 0.5843, "closed": 0.0332, "peek": 0.0029, "std": 1.0521, "rank": 39.5961}
+{"step": 14000, "minutes": 15.64, "predict": 3.0942, "reg": 0.057, "readout": 0.0163, "state_probe": 0.7726, "reveal": 0.6138, "closed": 0.0231, "peek": 0.0023, "std": 1.051, "rank": 35.3101}
+{"step": 14500, "minutes": 16.21, "predict": 2.8361, "reg": 0.0601, "readout": 0.0054, "state_probe": 0.1786, "reveal": 0.5622, "closed": 0.0211, "peek": 0.0041, "std": 1.0639, "rank": 36.5562}
+{"step": 15000, "minutes": 16.76, "predict": 3.0391, "reg": 0.0598, "readout": 0.008, "state_probe": 0.5929, "reveal": 0.6029, "closed": 0.0221, "peek": 0.0026, "std": 1.0474, "rank": 36.8103}
+{"step": 15500, "minutes": 17.3, "predict": 3.4612, "reg": 0.0609, "readout": 0.0094, "state_probe": 0.5239, "reveal": 0.6876, "closed": 0.0211, "peek": 0.0019, "std": 1.0658, "rank": 33.6212}
+{"step": 15999, "minutes": 17.88, "predict": 3.1865, "reg": 0.0549, "readout": 0.0081, "state_probe": 0.6748, "reveal": 0.6321, "closed": 0.0237, "peek": 0.002, "std": 1.0495, "rank": 36.3778}
+{'task': 'A', 'k': 1, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.03}
+{'task': 'A', 'k': 1, 'informative': True, 'regime': 'observed', 'head': 'state', 'accuracy': 1.0, 'error': 0.004}
+{'task': 'A', 'k': 1, 'informative': True, 'regime': 'imagined', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.03}
+{'task': 'A', 'k': 1, 'informative': True, 'regime': 'imagined', 'head': 'state', 'accuracy': 1.0, 'error': 0.004}
+{'task': 'A', 'k': 4, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.05}
+{'task': 'A', 'k': 4, 'informative': True, 'regime': 'observed', 'head': 'state', 'accuracy': 1.0, 'error': 0.006}
+{'task': 'A', 'k': 4, 'informative': True, 'regime': 'imagined', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.026}
+{'task': 'A', 'k': 4, 'informative': True, 'regime': 'imagined', 'head': 'state', 'accuracy': 1.0, 'error': 0.002}
+{'task': 'A', 'k': 8, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.061}
+{'task': 'A', 'k': 8, 'informative': True, 'regime': 'observed', 'head': 'state', 'accuracy': 1.0, 'error': 0.004}
+{'task': 'A', 'k': 8, 'informative': True, 'regime': 'imagined', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.016}
+{'task': 'A', 'k': 8, 'informative': True, 'regime': 'imagined', 'head': 'state', 'accuracy': 1.0, 'error': 0.004}
+{'task': 'A', 'k': 8, 'informative': False, 'regime': 'observed', 'head': 'reveal', 'accuracy': 0.491, 'error': 0.259}
+{'task': 'A', 'k': 8, 'informative': False, 'regime': 'observed', 'head': 'state', 'accuracy': 0.491, 'error': 0.25}
+{'task': 'A', 'k': 8, 'informative': False, 'regime': 'imagined', 'head': 'reveal', 'accuracy': 0.509, 'error': 0.25}
+{'task': 'A', 'k': 8, 'informative': False, 'regime': 'imagined', 'head': 'state', 'accuracy': 0.509, 'error': 0.25}
+{'task': 'A', 'k': 16, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.097}
+{'task': 'A', 'k': 16, 'informative': True, 'regime': 'observed', 'head': 'state', 'accuracy': 1.0, 'error': 0.006}
+{'task': 'A', 'k': 16, 'informative': True, 'regime': 'imagined', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.01}
+{'task': 'A', 'k': 16, 'informative': True, 'regime': 'imagined', 'head': 'state', 'accuracy': 1.0, 'error': 0.002}
+{'task': 'A', 'k': 30, 'informative': True, 'regime': 'observed', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.08}
+{'task': 'A', 'k': 30, 'informative': True, 'regime': 'observed', 'head': 'state', 'accuracy': 1.0, 'error': 0.008}
+{'task': 'A', 'k': 30, 'informative': True, 'regime': 'imagined', 'head': 'reveal', 'accuracy': 1.0, 'error': 0.01}
+{'task': 'A', 'k': 30, 'informative': True, 'regime': 'imagined', 'head': 'state', 'accuracy': 1.0, 'error': 0.012}
+{'task': 'B', 'k': 8, 'regime': 'observed', 'head': 'reveal', 'seen': 0.498, 'body_start': 0.272, 'gain': -0.002, 'body': -0.003, 'error_moved': 0.047, 'error_not_moved': 0.101, 'agent_error': 0.143}
+{'task': 'B', 'k': 8, 'regime': 'observed', 'head': 'state', 'seen': 0.579, 'body_start': 0.276, 'gain': -0.01, 'body': 0.007, 'error_moved': 0.087, 'error_not_moved': 0.033, 'agent_error': 0.143}
+{'task': 'B', 'k': 8, 'regime': 'imagined', 'head': 'reveal', 'seen': 0.491, 'body_start': 0.286, 'gain': -0.002, 'body': -0.002, 'error_moved': 0.047, 'error_not_moved': 0.102, 'agent_error': 0.143}
+{'task': 'B', 'k': 8, 'regime': 'imagined', 'head': 'state', 'seen': 0.557, 'body_start': 0.277, 'gain': -0.009, 'body': 0.006, 'error_moved': 0.087, 'error_not_moved': 0.033, 'agent_error': 0.144}
+{'task': 'B', 'k': 12, 'regime': 'observed', 'head': 'reveal', 'seen': 0.344, 'body_start': 0.295, 'gain': -0.007, 'body': 0.003, 'error_moved': 0.072, 'error_not_moved': 0.127, 'agent_error': 0.166}
+{'task': 'B', 'k': 12, 'regime': 'observed', 'head': 'state', 'seen': 0.487, 'body_start': 0.317, 'gain': 0.0, 'body': 0.005, 'error_moved': 0.111, 'error_not_moved': 0.048, 'agent_error': 0.155}
+{'task': 'B', 'k': 12, 'regime': 'imagined', 'head': 'reveal', 'seen': 0.335, 'body_start': 0.302, 'gain': -0.004, 'body': 0.001, 'error_moved': 0.072, 'error_not_moved': 0.128, 'agent_error': 0.167}
+{'task': 'B', 'k': 12, 'regime': 'imagined', 'head': 'state', 'seen': 0.463, 'body_start': 0.316, 'gain': -0.004, 'body': 0.008, 'error_moved': 0.111, 'error_not_moved': 0.048, 'agent_error': 0.156}
+{'task': 'B', 'k': 16, 'regime': 'observed', 'head': 'reveal', 'seen': 0.265, 'body_start': 0.29, 'gain': 0.006, 'body': -0.004, 'error_moved': 0.082, 'error_not_moved': 0.141, 'agent_error': 0.175}
+{'task': 'B', 'k': 16, 'regime': 'observed', 'head': 'state', 'seen': 0.461, 'body_start': 0.285, 'gain': -0.005, 'body': 0.001, 'error_moved': 0.118, 'error_not_moved': 0.058, 'agent_error': 0.156}
+{'task': 'B', 'k': 16, 'regime': 'imagined', 'head': 'reveal', 'seen': 0.258, 'body_start': 0.298, 'gain': 0.006, 'body': -0.003, 'error_moved': 0.082, 'error_not_moved': 0.141, 'agent_error': 0.175}
+{'task': 'B', 'k': 16, 'regime': 'imagined', 'head': 'state', 'seen': 0.436, 'body_start': 0.281, 'gain': -0.007, 'body': 0.004, 'error_moved': 0.119, 'error_not_moved': 0.058, 'agent_error': 0.157}
+{'task': 'B', 'k': 30, 'regime': 'observed', 'head': 'reveal', 'seen': 0.177, 'body_start': 0.231, 'gain': -0.006, 'body': 0.004, 'error_moved': 0.089, 'error_not_moved': 0.167, 'agent_error': 0.182}
+{'task': 'B', 'k': 30, 'regime': 'observed', 'head': 'state', 'seen': 0.395, 'body_start': 0.242, 'gain': -0.008, 'body': 0.007, 'error_moved': 0.124, 'error_not_moved': 0.08, 'agent_error': 0.152}
+{'task': 'B', 'k': 30, 'regime': 'imagined', 'head': 'reveal', 'seen': 0.177, 'body_start': 0.237, 'gain': -0.005, 'body': 0.004, 'error_moved': 0.089, 'error_not_moved': 0.167, 'agent_error': 0.182}
+{'task': 'B', 'k': 30, 'regime': 'imagined', 'head': 'state', 'seen': 0.374, 'body_start': 0.235, 'gain': -0.01, 'body': 0.008, 'error_moved': 0.127, 'error_not_moved': 0.078, 'agent_error': 0.153}
+visible-frame readout error (agent x, y, object x, y): [0.010480058379471302, 0.0075361900962889194, 0.004301619715988636, 0.003226208034902811]

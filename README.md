@@ -43,7 +43,7 @@ Five seeds per model, tested with rules that were fixed and made public in advan
 | Planning: returns to an object it moved | 34 to 61% | 89 to 99% |
 | Planning: returns to an object it did not move | 81 to 85% | 100% |
 
-**The model knows roughly where the object went, but not precisely enough to act on reliably.** On moved objects it even does worse than a policy that uses no vision at all (97%), though that policy manages only 51 to 54% when the object did not move.
+**The model knows roughly where the object went, but not precisely enough to act on reliably.** An exploratory test puts about two thirds of its failures on moved objects down to an imprecise belief, and the rest to imagining the return trip badly. On moved objects it even does worse than a policy that uses no vision at all (97%), though that policy manages only 51 to 54% when the object did not move.
 
 ## The two tasks
 
@@ -138,11 +138,12 @@ Each run writes a checkpoint (`.pt`) and its scores (`.json`). Two models with t
 | `train.py` | Trains one variant |
 | `planning_eval.py` | Planning success and the H3 test |
 | `analysis.py` | Applies the preregistered decision rules |
+| `failure_source.py` | Exploratory: do planning failures come from the belief or the imagined return? |
 | `freeze.py`, `frozen.json` | Hashes of the frozen code and evaluation episodes, and a check against them |
 | `run_main.py` | Runs the main experiment. It won't start until the preregistration is signed |
 | `phase1_gate.py`, `pilot_gate.py` | Pass or fail checks that end phases 1 and 2 |
 | `results/`, `runs/` | Gate outputs and analyses; pilot models; logs and scores for every run |
-| `tests/` | 148 tests |
+| `tests/` | 153 tests |
 
 ## Design choices worth knowing
 

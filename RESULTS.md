@@ -81,7 +81,26 @@ Mean success over five seeds, 200 episodes per condition. In Task B the agent mu
 
 ### Where the failures come from
 
-The evidence here is from the two **pilot** seeds only. Giving the JEPA's belief to a planner with the true physics raised success on moved objects from 51% to 74%. So about half of the failures came from an imprecise belief, and about half from imagining the return trip. This has not been repeated on the main seeds.
+*Exploratory: this test was not preregistered, and it was run after the main results were seen.*
+
+Each model's belief at the end of the hidden script was handed to a planner that uses the true physics. Failures that remain come from the belief. Failures that disappear came from the way the model imagined the return trip. Success on **moved** objects, averaged over k = 8, 12 and 16 and five seeds:
+
+| Plan made with | Action-conditioned JEPA | Reconstruction |
+| --- | --- | --- |
+| The model's belief and its own imagination | 51% | 54% |
+| The model's belief and the true physics | 66% | 81% |
+| The same, but told where the **agent** really is | 78% | 76% |
+| The same, but told where the **object** really is | 74% | 87% |
+| Rise from using the true physics (95% interval) | 15 points (10 to 21) | 27 points (11 to 42) |
+| **Share of failures left, which come from the belief** | **69%** (62 to 78% by seed) | **42%** (31 to 69% by seed) |
+
+- **For the JEPA, most failures come from the belief.** It is roughly right, but the task allows a final gap of only 0.03, and on moved objects the belief about that gap is further off than this in 34% of episodes.
+- **The JEPA misplaces itself as well as the object.** Correcting either one helps by a similar amount.
+- **The reconstruction model fails for a different reason.** Its belief supports better planning than the JEPA's (81% against 66%), but it loses more when it imagines the return.
+- **This corrects the pilot.** On two seeds, and at k = 8 and 16 only, the split for the JEPA looked about even.
+- The split is approximate. Errors from the two sources can cancel or add up within an episode.
+
+Objects that were not moved show the same pattern: success rises from 85% to 90% for the JEPA and from 81% to 92% for the reconstruction model. The JEPA's rise is too small to be sure of (interval −1 to 11 points).
 
 ### Seed 2003
 
@@ -101,6 +120,7 @@ The encoder of this seed partly lost the agent's vertical position. Its readout 
 | --- | --- |
 | [results/main_analysis.json](results/main_analysis.json) | The preregistered tests |
 | [results/main_planning.json](results/main_planning.json) | Every planning episode |
+| [results/failure_source.json](results/failure_source.json) | The exploratory test of where failures come from |
 | `runs/main/` | Scores and training logs for all 30 models |
 
 ```
